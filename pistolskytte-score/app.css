@@ -1,0 +1,16 @@
+:root{font-family:system-ui,Segoe UI,Roboto,Arial;}
+body{margin:0;padding:12px;background:#f7fafc;color:#1a202c}
+header h1{margin:0 0 8px 0}
+label{display:block;margin:6px 0}
+input,select{padding:8px;border-radius:6px;border:1px solid #cbd5e0;width:100%;box-sizing:border-box}
+#seriesList{margin:8px 0;max-height:220px;overflow:auto;padding:6px;border-radius:6px;border:1px solid #e2e8f0;background:#fff}
+.series{display:flex;align-items:center;justify-content:space-between;padding:6px;border-bottom:1px solid #edf2f7}
+.series .shots{display:flex;gap:6px}
+.shotBox{width:36px;height:36px;border-radius:6px;background:#edf2ff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.key{width:72px;height:56px;margin:6px;border-radius:8px;font-size:18px}
+.controls{display:flex;gap:8px;margin-top:8px}
+.controls button{flex:1;padding:10px}
+button{cursor:pointer}
+.savedIcon{color:green;margin-left:8px}
+#shotWindow{margin:10px 0}
+.smallNote{font-size:12px;color:#718096}

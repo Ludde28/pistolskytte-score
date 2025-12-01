@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>Pistolskytte Score</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2b6cb0">
+  <link rel="stylesheet" href="app.css">
+
+  <!-- SheetJS (XLSX) for .xlsx export -->
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <main id="app">
+    <header>
+      <h1>Pistolskytte Score</h1>
+    </header>
+
+    <section id="meta">
+      <label>Namn *<input id="name"></label>
+      <label>Pistolskyttekortsnummer *<input id="card" inputmode="numeric" pattern="[0-9]*"></label>
+      <label>Födelseår (YYYY) *<input id="birth" inputmode="numeric" pattern="[0-9]{4}"></label>
+      <label>Datum *<input id="date" type="date"></label>
+      <label>Plats *<input id="place"></label>
+      <label>Grupp (valfritt)<input id="group" maxlength="3"></label>
+
+      <label>Vapen *
+        <select id="weaponSelect"></select>
+        <input id="weaponOther" placeholder="Ange vapen om annat" style="display:none">
+      </label>
+
+      <label>Kaliber *
+        <select id="caliberSelect"></select>
+        <input id="caliberOther" placeholder="Ange kaliber om annat" style="display:none">
+      </label>
+
+      <label>Disciplin *
+        <select id="discipline">
+          <option value="precision">Precisionskytte</option>
+          <option value="rapid">Snabbskytte</option>
+          <option value="field">Fältskytte</option>
+        </select>
+      </label>
+
+      <label>Välj att visa senast använda: <button id="restoreLast">Återställ senaste</button></label>
+    </section>
+
+    <section id="seriesArea">
+      <h2>Serier</h2>
+      <div id="seriesList"></div>
+    </section>
+
+    <section id="inputArea">
+      <div id="shotWindow"></div>
+      <div id="keypad"></div>
+      <div class="controls">
+        <button id="clearBtn">Rensa</button>
+        <button id="backBtn">Tillbaka</button>
+        <button id="doneBtn">Färdigt</button>
+        <button id="endBtn">END</button>
+      </div>
+    </section>
+
+    <section id="actions">
+      <button id="savePrefs">Spara som senaste</button>
+      <button id="exportBtn">Exportera till Excel (.xlsx)</button>
+      <button id="exportCsvBtn">Exportera CSV</button>
+      <button id="takePhoto">Ta bild av guldserie</button>
+      <a id="downloadLink" style="display:none"></a>
+    </section>
+
+    <footer>
+      <small>Offline-PWA — all data lagras i webbläsarens localStorage tills export.</small>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
+  </script>
+</body>
+</html>
